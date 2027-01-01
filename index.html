@@ -46,6 +46,9 @@
     .audio-head p{font-size:13px;line-height:1.5;color:var(--muted);margin:0}
     .player-title{font-size:20px;text-align:center;margin:0 0 4px;font-weight:400}
     .player-subtitle{text-align:center;color:var(--muted);font:11px -apple-system,BlinkMacSystemFont,sans-serif;margin:0 0 16px}
+    .audio-progress{margin:0 2px 18px}
+    .audio-progress input{display:block;width:100%;height:3px;margin:0;accent-color:var(--accent);cursor:pointer}
+    .audio-times{display:flex;justify-content:space-between;margin-top:7px;color:var(--muted);font:10px -apple-system,BlinkMacSystemFont,sans-serif;font-variant-numeric:tabular-nums}
     .player-controls{display:flex;align-items:center;justify-content:center;gap:18px}
     .player-controls button{border:1px solid var(--line);background:var(--card);color:var(--ink);width:43px;height:43px;border-radius:50%;font:18px -apple-system,BlinkMacSystemFont,sans-serif}
     .player-controls .play{width:58px;height:58px;background:var(--accent);border-color:var(--accent);color:white;font-size:21px}
@@ -85,6 +88,10 @@
       <div class="audio-head"><div class="eyebrow">Listen</div><p>Berean Standard Bible · Official YouVersion audio</p></div>
       <h2 class="player-title" id="player-title">Today's five Psalms</h2>
       <p class="player-subtitle" id="player-subtitle">Ready when you are</p>
+      <div class="audio-progress">
+        <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Audio position" disabled>
+        <div class="audio-times"><span id="elapsed">0:00</span><span id="remaining">0:00</span></div>
+      </div>
       <div class="player-controls">
         <button id="back" aria-label="Previous chapter" title="Previous">|‹</button>
         <button class="play" id="play" aria-label="Play all" title="Play">▶</button>
@@ -178,6 +185,24 @@
       navigator.mediaSession.setActionHandler('previoustrack',()=>playAt(Math.max(0,queueIndex-1)));
       navigator.mediaSession.setActionHandler('nexttrack',()=>playAt(Math.min(audioQueue.length-1,queueIndex+1)));
     }
+    function formatTime(seconds){
+      if(!Number.isFinite(seconds)) return '0:00';
+      const minutes=Math.floor(seconds/60), remainder=Math.floor(seconds%60);
+      return minutes+':'+String(remainder).padStart(2,'0');
+    }
+    function updateAudioProgress(){
+      const duration=audio.duration||0, current=audio.currentTime||0;
+      $('seek').value=duration?Math.round(current/duration*1000):0;
+      $('seek').disabled=!duration;
+      $('elapsed').textContent=formatTime(current);
+      $('remaining').textContent=duration?'-'+formatTime(duration-current):'0:00';
+    }
+    $('seek').addEventListener('input',e=>{
+      if(audio.duration) audio.currentTime=(Number(e.target.value)/1000)*audio.duration;
+    });
+    audio.addEventListener('timeupdate',updateAudioProgress);
+    audio.addEventListener('loadedmetadata',updateAudioProgress);
+    audio.addEventListener('durationchange',updateAudioProgress);
     async function playAt(index){
       if(index<0 || index>=audioQueue.length){audio.pause();$('play').textContent='▶';setStatus('Finished all five Psalms.');return;}
       queueIndex=index; const item=audioQueue[index];
@@ -190,6 +215,7 @@
     $('play').addEventListener('click',async()=>{
       if(!getKey()){ $('setup').open=true; $('app-key').focus(); setStatus('Add your YouVersion App Key below.'); return; }
       if(!audio.paused){audio.pause();$('play').textContent='▶';return;}
+      if(audio.ended){await playAt(0);return;}
       if(!audioQueue.length || audioQueueDate!==dateKey(selectedDate)){
         if(loading)return; loading=true;
         try{await prepareQueue(); await playAt(0);}
