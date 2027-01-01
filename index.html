@@ -4,6 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#f5f1e8">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Psalter">
+  <link rel="apple-touch-icon" href="./icon.svg">
   <meta name="description" content="A simple daily rhythm of praying through five Psalms.">
   <link rel="manifest" href="./manifest.json">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -13,7 +17,7 @@
     *{box-sizing:border-box}
     body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased}
     button,a,input{font:inherit}
-    button{cursor:pointer}
+    button{cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation} :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     .shell{width:min(100% - 36px,620px);margin:0 auto;padding:calc(30px + env(safe-area-inset-top)) 0 calc(42px + env(safe-area-inset-bottom))}
     header{text-align:center;margin-bottom:34px}
     .eyebrow{font:600 10px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
@@ -40,7 +44,7 @@
     .progress-copy{display:flex;justify-content:space-between;font:11px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--muted);letter-spacing:.04em;margin-bottom:8px}
     .track{height:3px;background:#e1dcd1;overflow:hidden}
     .fill{height:100%;width:0;background:var(--accent);transition:width .2s}
-    .audio{margin-top:34px;padding:23px 20px;border:1px solid var(--line);background:rgba(251,249,244,.55)}
+    .audio{margin-top:34px;padding:25px 20px;border:1px solid var(--line);background:var(--card);border-radius:14px;box-shadow:0 8px 24px rgba(41,42,37,.045)}
     .audio-head{text-align:center;margin-bottom:17px}
     .audio-head .eyebrow{margin-bottom:7px}
     .audio-head p{font-size:13px;line-height:1.5;color:var(--muted);margin:0}
@@ -49,9 +53,9 @@
     .audio-progress{margin:0 2px 18px}
     .audio-progress input{display:block;width:100%;height:3px;margin:0;accent-color:var(--accent);cursor:pointer}
     .audio-times{display:flex;justify-content:space-between;margin-top:7px;color:var(--muted);font:10px -apple-system,BlinkMacSystemFont,sans-serif;font-variant-numeric:tabular-nums}
-    .player-controls{display:flex;align-items:center;justify-content:center;gap:18px}
-    .player-controls button{border:1px solid var(--line);background:var(--card);color:var(--ink);width:43px;height:43px;border-radius:50%;font:18px -apple-system,BlinkMacSystemFont,sans-serif}
-    .player-controls .play{width:58px;height:58px;background:var(--accent);border-color:var(--accent);color:white;font-size:21px}
+    .player-controls{display:flex;align-items:center;justify-content:center;gap:22px;padding:3px 0}
+    .player-controls button{border:1px solid var(--line);background:#f4f1e9;color:var(--ink);width:46px;height:46px;border-radius:50%;font:18px -apple-system,BlinkMacSystemFont,sans-serif;display:grid;place-items:center;box-shadow:0 2px 5px rgba(41,42,37,.04)}
+    .player-controls .play{width:62px;height:62px;background:var(--accent);border-color:var(--accent);color:white;font-size:21px;box-shadow:0 4px 10px rgba(70,82,63,.2)}
     .player-status{text-align:center;min-height:18px;margin:13px 0 0;color:var(--muted);font:11px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}
     .setup{margin-top:17px;padding-top:15px;border-top:1px solid var(--line)}
     .setup summary{cursor:pointer;text-align:center;color:var(--accent);font:600 10px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.1em;text-transform:uppercase}
@@ -61,7 +65,7 @@
     .setup button{border:0;border-radius:3px;background:var(--accent);color:white;padding:0 14px;font:600 11px -apple-system,BlinkMacSystemFont,sans-serif}
     .small-note{font-size:10px!important}
     .footer{text-align:center;margin-top:35px;color:#969187;font:10px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.12em;text-transform:uppercase}
-    audio{display:none}
+    audio{display:none} body{min-height:100svh} @media(display-mode:standalone){.shell{padding-top:calc(24px + env(safe-area-inset-top))}}
     @media(min-width:600px){.shell{padding-top:48px}.psalm{padding:19px 20px}}
   </style>
 </head>
