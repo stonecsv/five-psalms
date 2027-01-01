@@ -12,7 +12,8 @@
     :root{color-scheme:light;--paper:#f5f1e8;--ink:#292a25;--muted:#77776d;--line:#ded9ce;--accent:#65705c;--card:#fbf9f4}
     *{box-sizing:border-box}
     body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased}
-    button,a{font:inherit}
+    button,a,input{font:inherit}
+    button{cursor:pointer}
     .shell{width:min(100% - 36px,620px);margin:0 auto;padding:calc(30px + env(safe-area-inset-top)) 0 calc(42px + env(safe-area-inset-bottom))}
     header{text-align:center;margin-bottom:34px}
     .eyebrow{font:600 10px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
@@ -22,27 +23,42 @@
     .date-label{text-align:center}
     .date-label strong{display:block;font-size:19px;font-weight:400}
     .date-label span{display:block;margin-top:4px;font:11px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
-    .nav-btn{border:1px solid var(--line);background:transparent;color:var(--ink);width:38px;height:38px;border-radius:50%;font:20px -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer}
-    .today-btn{border:0;background:none;color:var(--accent);font:600 11px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:8px}
+    .nav-btn{border:1px solid var(--line);background:transparent;color:var(--ink);width:38px;height:38px;border-radius:50%;font:20px -apple-system,BlinkMacSystemFont,sans-serif}
+    .today-btn{border:0;background:none;color:var(--accent);font:600 11px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:8px}
     .intro{font-size:16px;line-height:1.6;color:#56574f;margin:0 0 18px}
     .psalms{display:grid;gap:10px}
     .psalm{display:flex;align-items:center;gap:15px;padding:17px 16px;background:var(--card);border:1px solid var(--line);border-radius:3px;transition:opacity .2s}
-    .psalm.done{opacity:.58}
+    .psalm.done{opacity:.65}
     .number{width:43px;height:43px;flex:none;border:1px solid #d8d2c5;border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--accent)}
     .psalm.done .number{background:var(--accent);color:white;border-color:var(--accent)}
     .psalm-info{min-width:0;flex:1}
     .psalm-info small{display:block;font:600 9px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
     .psalm-info strong{font-size:19px;font-weight:400}
     .open-link{display:inline-block;margin-top:5px;color:var(--accent);font:600 10px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.08em;text-decoration:none;text-transform:uppercase}
-    .check{width:25px;height:25px;flex:none;accent-color:var(--accent);cursor:pointer}
+    .check{width:25px;height:25px;flex:none;accent-color:var(--accent)}
     .progress-wrap{margin:22px 1px 0}
     .progress-copy{display:flex;justify-content:space-between;font:11px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--muted);letter-spacing:.04em;margin-bottom:8px}
     .track{height:3px;background:#e1dcd1;overflow:hidden}
     .fill{height:100%;width:0;background:var(--accent);transition:width .2s}
-    .audio{margin-top:34px;padding:21px;border:1px solid var(--line);text-align:center}
-    .audio .eyebrow{margin-bottom:8px}
-    .audio p{font-size:14px;line-height:1.5;color:var(--muted);margin:0 auto;max-width:390px}
+    .audio{margin-top:34px;padding:23px 20px;border:1px solid var(--line);background:rgba(251,249,244,.55)}
+    .audio-head{text-align:center;margin-bottom:17px}
+    .audio-head .eyebrow{margin-bottom:7px}
+    .audio-head p{font-size:13px;line-height:1.5;color:var(--muted);margin:0}
+    .player-title{font-size:20px;text-align:center;margin:0 0 4px;font-weight:400}
+    .player-subtitle{text-align:center;color:var(--muted);font:11px -apple-system,BlinkMacSystemFont,sans-serif;margin:0 0 16px}
+    .player-controls{display:flex;align-items:center;justify-content:center;gap:18px}
+    .player-controls button{border:1px solid var(--line);background:var(--card);color:var(--ink);width:43px;height:43px;border-radius:50%;font:18px -apple-system,BlinkMacSystemFont,sans-serif}
+    .player-controls .play{width:58px;height:58px;background:var(--accent);border-color:var(--accent);color:white;font-size:21px}
+    .player-status{text-align:center;min-height:18px;margin:13px 0 0;color:var(--muted);font:11px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}
+    .setup{margin-top:17px;padding-top:15px;border-top:1px solid var(--line)}
+    .setup summary{cursor:pointer;text-align:center;color:var(--accent);font:600 10px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+    .setup p{font:12px/1.5 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--muted)}
+    .setup-row{display:flex;gap:8px}
+    .setup input{min-width:0;flex:1;border:1px solid var(--line);border-radius:3px;background:white;padding:11px;font:13px -apple-system,BlinkMacSystemFont,sans-serif}
+    .setup button{border:0;border-radius:3px;background:var(--accent);color:white;padding:0 14px;font:600 11px -apple-system,BlinkMacSystemFont,sans-serif}
+    .small-note{font-size:10px!important}
     .footer{text-align:center;margin-top:35px;color:#969187;font:10px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+    audio{display:none}
     @media(min-width:600px){.shell{padding-top:48px}.psalm{padding:19px 20px}}
   </style>
 </head>
@@ -53,66 +69,152 @@
       <h1>The Daily Psalter</h1>
       <div class="subhead">Five Psalms. One day at a time.</div>
     </header>
-
     <section class="date-nav" aria-label="Choose a date">
       <button class="nav-btn" id="previous" aria-label="Previous day">‹</button>
-      <div class="date-label">
-        <strong id="date-title"></strong>
-        <span id="date-subtitle"></span>
-      </div>
+      <div class="date-label"><strong id="date-title"></strong><span id="date-subtitle"></span></div>
       <button class="nav-btn" id="next" aria-label="Next day">›</button>
     </section>
     <div style="text-align:center;margin:-16px 0 22px"><button class="today-btn" id="today">Return to today</button></div>
-
     <p class="intro">A simple way to make the Psalms part of the shape of every day. Read, listen, pray—and carry the words with you.</p>
     <section class="psalms" id="psalm-list" aria-label="Today's Psalms"></section>
     <section class="progress-wrap" aria-label="Reading progress">
       <div class="progress-copy"><span id="progress-label">Your progress</span><span id="progress-count">0 of 5</span></div>
       <div class="track"><div class="fill" id="progress-fill"></div></div>
     </section>
-
-    <section class="audio">
-      <div class="eyebrow">Listen</div>
-      <p>Audio playback is the next piece we're working on. For now, open any Psalm in the ESV and use your preferred Bible audio player.</p>
+    <section class="audio" aria-label="Audio player">
+      <div class="audio-head"><div class="eyebrow">Listen</div><p>Berean Standard Bible · Official YouVersion audio</p></div>
+      <h2 class="player-title" id="player-title">Today's five Psalms</h2>
+      <p class="player-subtitle" id="player-subtitle">Ready when you are</p>
+      <div class="player-controls">
+        <button id="back" aria-label="Previous chapter" title="Previous">|‹</button>
+        <button class="play" id="play" aria-label="Play all" title="Play">▶</button>
+        <button id="forward" aria-label="Next chapter" title="Next">›|</button>
+      </div>
+      <p class="player-status" id="player-status" role="status" aria-live="polite">Enter your YouVersion App Key below to connect audio.</p>
+      <audio id="audio" playsinline preload="none"></audio>
+      <details class="setup" id="setup">
+        <summary>Connect YouVersion audio</summary>
+        <p>Your App Key is saved only in this browser on this device. It is not included in the public app code or sent anywhere except YouVersion's API.</p>
+        <div class="setup-row"><input id="app-key" type="password" autocomplete="off" placeholder="Paste YouVersion App Key"><button id="save-key">Connect</button></div>
+        <p class="small-note">You can remove the saved key by clearing this app's website data in Safari.</p>
+      </details>
     </section>
     <div class="footer">Soli Deo Gloria</div>
   </main>
   <script>
-    const $ = (id) => document.getElementById(id);
-    const today = new Date();
-    today.setHours(12,0,0,0);
+    const $ = id => document.getElementById(id);
+    const BIBLE_ID = 3034;
+    const API = 'https://api.youversion.com/v1';
+    const today = new Date(); today.setHours(12,0,0,0);
     let selectedDate = new Date(today);
-    const storageKey = (date) => 'daily-psalter-' + date.getFullYear() + '-' + (date.getMonth()+1) + '-' + date.getDate();
-    const dayIndex = (date) => ((date.getDate()-1)%30)+1;
-    const psalmNumbers = (date) => {
-      const day = dayIndex(date);
-      return [day,day+30,day+60,day+90,day+120];
-    };
-    const dateKey = (date) => date.getFullYear()+'-'+(date.getMonth()+1)+'-'+date.getDate();
-    function render(){
-      $('date-title').textContent = selectedDate.toLocaleDateString(undefined,{month:'long',day:'numeric'});
-      $('date-subtitle').textContent = selectedDate.toLocaleDateString(undefined,{weekday:'long',year:'numeric'});
-      const numbers = psalmNumbers(selectedDate);
-      const saved = JSON.parse(localStorage.getItem(storageKey(selectedDate)) || '[false,false,false,false,false]');
-      $('psalm-list').innerHTML = numbers.map((number,i) => {
-        const done = !!saved[i];
-        const url = 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent('Psalm '+number) + '&version=ESV';
-        return '<article class="psalm '+(done?'done':'')+'"><div class="number">'+(done?'✓':number)+'</div><div class="psalm-info"><small>Psalm '+(i+1)+' of 5</small><strong>Psalm '+number+'</strong><br><a class="open-link" href="'+url+'" target="_blank" rel="noopener">Read in ESV ↗</a></div><input class="check" type="checkbox" aria-label="Mark Psalm '+number+' complete" data-index="'+i+'" '+(done?'checked':'')+'></article>';
-      }).join('');
-      $('progress-count').textContent = saved.filter(Boolean).length+' of 5';
-      $('progress-fill').style.width = (saved.filter(Boolean).length/5*100)+'%';
-      $('progress-label').textContent = saved.every(Boolean) ? 'Daily reading complete' : 'Your progress';
-      document.querySelectorAll('.check').forEach(box => box.addEventListener('change',e => {
-        const progress = JSON.parse(localStorage.getItem(storageKey(selectedDate)) || '[false,false,false,false,false]');
-        progress[Number(e.target.dataset.index)] = e.target.checked;
-        localStorage.setItem(storageKey(selectedDate),JSON.stringify(progress));
-        render();
-      }));
+    let recordingId = null, audioQueue = [], queueIndex = 0, loading = false;
+    const audio = $('audio');
+    const storageKey = date => 'daily-psalter-' + date.getFullYear() + '-' + (date.getMonth()+1) + '-' + date.getDate();
+    const dayIndex = date => ((date.getDate()-1)%30)+1;
+    const psalmNumbers = date => { const d=dayIndex(date); return [d,d+30,d+60,d+90,d+120]; };
+    const dateLabel = date => date.toLocaleDateString(undefined,{month:'long',day:'numeric'});
+    function setStatus(message){ $('player-status').textContent=message; }
+    function getKey(){ return localStorage.getItem('daily-psalter-yv-key') || ''; }
+    async function api(path){
+      const key=getKey();
+      if(!key) throw new Error('Add your YouVersion App Key to connect audio.');
+      const response=await fetch(API+path,{headers:{'X-YVP-App-Key':key,'Accept':'application/json'}});
+      if(response.status===204) return null;
+      if(!response.ok) throw new Error('YouVersion returned '+response.status+'. Check your App Key and app permissions.');
+      return response.json();
     }
-    $('previous').addEventListener('click',()=>{selectedDate.setDate(selectedDate.getDate()-1);render()});
-    $('next').addEventListener('click',()=>{selectedDate.setDate(selectedDate.getDate()+1);render()});
-    $('today').addEventListener('click',()=>{selectedDate=new Date(today);render()});
-    if('serviceWorker' in navigator && location.protocol!=='file:') window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+    function render(){
+      $('date-title').textContent=dateLabel(selectedDate);
+      $('date-subtitle').textContent=selectedDate.toLocaleDateString(undefined,{weekday:'long',year:'numeric'});
+      const numbers=psalmNumbers(selectedDate);
+      const saved=JSON.parse(localStorage.getItem(storageKey(selectedDate))||'[false,false,false,false,false]');
+      $('psalm-list').innerHTML=numbers.map((number,i)=>{
+        const done=!!saved[i];
+        const url='https://www.bible.com/bible/3034/PSA.'+number+'.BSB';
+        return '<article class="psalm '+(done?'done':'')+'"><div class="number">'+(done?'✓':number)+'</div><div class="psalm-info"><small>Psalm '+(i+1)+' of 5</small><strong>Psalm '+number+'</strong><br><a class="open-link" href="'+url+'" target="_blank" rel="noopener">Read in BSB ↗</a></div><input class="check" type="checkbox" aria-label="Mark Psalm '+number+' complete" data-index="'+i+'" '+(done?'checked':'')+'></article>';
+      }).join('');
+      $('progress-count').textContent=saved.filter(Boolean).length+' of 5';
+      $('progress-fill').style.width=(saved.filter(Boolean).length/5*100)+'%';
+      $('progress-label').textContent=saved.every(Boolean)?'Daily reading complete':'Your progress';
+      document.querySelectorAll('.check').forEach(box=>box.addEventListener('change',e=>{
+        const progress=JSON.parse(localStorage.getItem(storageKey(selectedDate))||'[false,false,false,false,false]');
+        progress[Number(e.target.dataset.index)]=e.target.checked;
+        localStorage.setItem(storageKey(selectedDate),JSON.stringify(progress)); render();
+      }));
+      $('player-title').textContent='Psalms '+numbers.join(', ');
+      $('player-subtitle').textContent=dateLabel(selectedDate)+' · Berean Standard Bible';
+    }
+    async function prepareQueue(){
+      if(audioQueue.length && audioQueueDate===dateKey(selectedDate)) return;
+      setStatus('Finding the BSB audio recording…');
+      const page=await api('/audio-bibles?bible_id='+BIBLE_ID+'&page_size=20');
+      if(!page || !page.data || !page.data.length) throw new Error('No BSB audio recording is currently available to this app.');
+      const recording=page.data[0]; recordingId=recording.id;
+      const index=await api('/audio-bibles/'+encodeURIComponent(recordingId)+'/index');
+      const psalms=index && index.books && index.books.find(book=>book.id==='PSA');
+      if(!psalms) throw new Error('The BSB recording index did not include Psalms.');
+      const wanted=psalmNumbers(selectedDate);
+      const chapters=[];
+      for(const psalm of wanted){
+        const chapterMeta=(psalms.chapters||[]).find(ch=>Number(ch.id)===psalm);
+        if(!chapterMeta) throw new Error('Psalm '+psalm+' is missing from the BSB audio index.');
+        const chapter=await api('/audio-bibles/'+encodeURIComponent(recordingId)+'/books/PSA/chapters/'+encodeURIComponent(chapterMeta.id));
+        if(!chapter || !chapter.playback_sources) throw new Error('Audio for Psalm '+psalm+' is unavailable.');
+        const source=chapter.playback_sources.find(s=>s.format==='mp3') || chapter.playback_sources.find(s=>s.format==='hls');
+        if(!source) throw new Error('No playable audio source for Psalm '+psalm+'.');
+        chapters.push({psalm, url:source.url, passageId:chapter.passage_id});
+      }
+      audioQueue=chapters; audioQueueDate=dateKey(selectedDate); queueIndex=0;
+      setStatus('Ready · '+chapters.length+' Psalms queued.');
+    }
+    let audioQueueDate='';
+    function dateKey(date){return date.getFullYear()+'-'+(date.getMonth()+1)+'-'+date.getDate();}
+    function updateMediaSession(){
+      if(!('mediaSession' in navigator) || !audioQueue[queueIndex]) return;
+      const item=audioQueue[queueIndex];
+      navigator.mediaSession.metadata=new MediaMetadata({title:'Psalm '+item.psalm,artist:'The Daily Psalter',album:'Berean Standard Bible'});
+      navigator.mediaSession.setActionHandler('play',()=>audio.play());
+      navigator.mediaSession.setActionHandler('pause',()=>audio.pause());
+      navigator.mediaSession.setActionHandler('previoustrack',()=>playAt(Math.max(0,queueIndex-1)));
+      navigator.mediaSession.setActionHandler('nexttrack',()=>playAt(Math.min(audioQueue.length-1,queueIndex+1)));
+    }
+    async function playAt(index){
+      if(index<0 || index>=audioQueue.length){audio.pause();$('play').textContent='▶';setStatus('Finished all five Psalms.');return;}
+      queueIndex=index; const item=audioQueue[index];
+      audio.src=item.url; audio.load(); updateMediaSession();
+      $('player-title').textContent='Psalm '+item.psalm;
+      $('player-subtitle').textContent='Psalm '+(index+1)+' of '+audioQueue.length+' · Berean Standard Bible';
+      try{await audio.play();$('play').textContent='Ⅱ';setStatus('Playing Psalm '+item.psalm+' · '+(index+1)+' of '+audioQueue.length);}
+      catch(error){$('play').textContent='▶';setStatus('Tap Play to begin audio. '+(error.message||''));}
+    }
+    $('play').addEventListener('click',async()=>{
+      if(!getKey()){ $('setup').open=true; $('app-key').focus(); setStatus('Add your YouVersion App Key below.'); return; }
+      if(!audio.paused){audio.pause();$('play').textContent='▶';return;}
+      if(!audioQueue.length || audioQueueDate!==dateKey(selectedDate)){
+        if(loading)return; loading=true;
+        try{await prepareQueue(); await playAt(0);}
+        catch(error){setStatus(error.message||'Could not load audio.');}
+        finally{loading=false;}
+      }else if(audio.src){try{await audio.play();$('play').textContent='Ⅱ';}catch(e){setStatus('Tap Play to resume.');}}
+      else await playAt(queueIndex);
+    });
+    audio.addEventListener('ended',()=>{if(queueIndex<audioQueue.length-1) playAt(queueIndex+1); else {$('play').textContent='▶';setStatus('Finished all five Psalms.');}});
+    audio.addEventListener('pause',()=>{if(!audio.ended)$('play').textContent='▶';});
+    audio.addEventListener('play',()=>{$('play').textContent='Ⅱ';});
+    $('back').addEventListener('click',()=>{if(audioQueue.length)playAt(Math.max(0,queueIndex-1));});
+    $('forward').addEventListener('click',()=>{if(audioQueue.length)playAt(Math.min(audioQueue.length-1,queueIndex+1));});
+    $('save-key').addEventListener('click',async()=>{
+      const key=$('app-key').value.trim(); if(!key){setStatus('Paste your App Key first.');return;}
+      localStorage.setItem('daily-psalter-yv-key',key); $('app-key').value='';
+      audioQueue=[];audioQueueDate='';setStatus('Checking your YouVersion connection…');
+      try{await prepareQueue();$('setup').open=false;setStatus('Connected. '+audioQueue.length+' Psalms are ready to play.');}
+      catch(error){localStorage.removeItem('daily-psalter-yv-key');setStatus(error.message||'Could not connect. Check the key and license.');}
+    });
+    $('previous').addEventListener('click',()=>{selectedDate.setDate(selectedDate.getDate()-1);audio.pause();audioQueue=[];audioQueueDate='';render();setStatus('Date changed. Press Play to load these Psalms.');});
+    $('next').addEventListener('click',()=>{selectedDate.setDate(selectedDate.getDate()+1);audio.pause();audioQueue=[];audioQueueDate='';render();setStatus('Date changed. Press Play to load these Psalms.');});
+    $('today').addEventListener('click',()=>{selectedDate=new Date(today);audio.pause();audioQueue=[];audioQueueDate='';render();setStatus('Today selected. Press Play to load these Psalms.');});
+    if(getKey()){$('player-status').textContent='YouVersion key saved on this device. Press Play to load today’s audio.';}
+    if('serviceWorker' in navigator && location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
     render();
   </script>
 </body>
