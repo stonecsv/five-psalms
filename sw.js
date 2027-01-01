@@ -1,4 +1,4 @@
-const CACHE = "daily-psalter-v3";
+const CACHE = "daily-psalter-v4";
 const CORE = ["./", "./index.html", "./manifest.json", "./icon.svg"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
