@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f5f1e8">
+  <meta name="description" content="A simple daily rhythm of praying through five Psalms.">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <title>The Daily Psalter</title>
+  <style>
+    :root{color-scheme:light;--paper:#f5f1e8;--ink:#292a25;--muted:#77776d;--line:#ded9ce;--accent:#65705c;--card:#fbf9f4}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif;-webkit-font-smoothing:antialiased}
+    button,a{font:inherit}
+    .shell{width:min(100% - 36px,620px);margin:0 auto;padding:calc(30px + env(safe-area-inset-top)) 0 calc(42px + env(safe-area-inset-bottom))}
+    header{text-align:center;margin-bottom:34px}
+    .eyebrow{font:600 10px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+    h1{font-size:clamp(34px,8vw,46px);font-weight:400;letter-spacing:-.045em;margin:10px 0 7px}
+    .subhead{font-size:15px;color:var(--muted);font-style:italic}
+    .date-nav{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:15px 2px;margin-bottom:26px}
+    .date-label{text-align:center}
+    .date-label strong{display:block;font-size:19px;font-weight:400}
+    .date-label span{display:block;margin-top:4px;font:11px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+    .nav-btn{border:1px solid var(--line);background:transparent;color:var(--ink);width:38px;height:38px;border-radius:50%;font:20px -apple-system,BlinkMacSystemFont,sans-serif;cursor:pointer}
+    .today-btn{border:0;background:none;color:var(--accent);font:600 11px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;padding:8px}
+    .intro{font-size:16px;line-height:1.6;color:#56574f;margin:0 0 18px}
+    .psalms{display:grid;gap:10px}
+    .psalm{display:flex;align-items:center;gap:15px;padding:17px 16px;background:var(--card);border:1px solid var(--line);border-radius:3px;transition:opacity .2s}
+    .psalm.done{opacity:.58}
+    .number{width:43px;height:43px;flex:none;border:1px solid #d8d2c5;border-radius:50%;display:grid;place-items:center;font-size:18px;color:var(--accent)}
+    .psalm.done .number{background:var(--accent);color:white;border-color:var(--accent)}
+    .psalm-info{min-width:0;flex:1}
+    .psalm-info small{display:block;font:600 9px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+    .psalm-info strong{font-size:19px;font-weight:400}
+    .open-link{display:inline-block;margin-top:5px;color:var(--accent);font:600 10px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.08em;text-decoration:none;text-transform:uppercase}
+    .check{width:25px;height:25px;flex:none;accent-color:var(--accent);cursor:pointer}
+    .progress-wrap{margin:22px 1px 0}
+    .progress-copy{display:flex;justify-content:space-between;font:11px -apple-system,BlinkMacSystemFont,sans-serif;color:var(--muted);letter-spacing:.04em;margin-bottom:8px}
+    .track{height:3px;background:#e1dcd1;overflow:hidden}
+    .fill{height:100%;width:0;background:var(--accent);transition:width .2s}
+    .audio{margin-top:34px;padding:21px;border:1px solid var(--line);text-align:center}
+    .audio .eyebrow{margin-bottom:8px}
+    .audio p{font-size:14px;line-height:1.5;color:var(--muted);margin:0 auto;max-width:390px}
+    .footer{text-align:center;margin-top:35px;color:#969187;font:10px -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+    @media(min-width:600px){.shell{padding-top:48px}.psalm{padding:19px 20px}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <header>
+      <div class="eyebrow">A daily rhythm of prayer</div>
+      <h1>The Daily Psalter</h1>
+      <div class="subhead">Five Psalms. One day at a time.</div>
+    </header>
+
+    <section class="date-nav" aria-label="Choose a date">
+      <button class="nav-btn" id="previous" aria-label="Previous day">‹</button>
+      <div class="date-label">
+        <strong id="date-title"></strong>
+        <span id="date-subtitle"></span>
+      </div>
+      <button class="nav-btn" id="next" aria-label="Next day">›</button>
+    </section>
+    <div style="text-align:center;margin:-16px 0 22px"><button class="today-btn" id="today">Return to today</button></div>
+
+    <p class="intro">A simple way to make the Psalms part of the shape of every day. Read, listen, pray—and carry the words with you.</p>
+    <section class="psalms" id="psalm-list" aria-label="Today's Psalms"></section>
+    <section class="progress-wrap" aria-label="Reading progress">
+      <div class="progress-copy"><span id="progress-label">Your progress</span><span id="progress-count">0 of 5</span></div>
+      <div class="track"><div class="fill" id="progress-fill"></div></div>
+    </section>
+
+    <section class="audio">
+      <div class="eyebrow">Listen</div>
+      <p>Audio playback is the next piece we're working on. For now, open any Psalm in the ESV and use your preferred Bible audio player.</p>
+    </section>
+    <div class="footer">Soli Deo Gloria</div>
+  </main>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const today = new Date();
+    today.setHours(12,0,0,0);
+    let selectedDate = new Date(today);
+    const storageKey = (date) => 'daily-psalter-' + date.getFullYear() + '-' + (date.getMonth()+1) + '-' + date.getDate();
+    const dayIndex = (date) => ((date.getDate()-1)%30)+1;
+    const psalmNumbers = (date) => {
+      const day = dayIndex(date);
+      return [day,day+30,day+60,day+90,day+120];
+    };
+    const dateKey = (date) => date.getFullYear()+'-'+(date.getMonth()+1)+'-'+date.getDate();
+    function render(){
+      $('date-title').textContent = selectedDate.toLocaleDateString(undefined,{month:'long',day:'numeric'});
+      $('date-subtitle').textContent = selectedDate.toLocaleDateString(undefined,{weekday:'long',year:'numeric'});
+      const numbers = psalmNumbers(selectedDate);
+      const saved = JSON.parse(localStorage.getItem(storageKey(selectedDate)) || '[false,false,false,false,false]');
+      $('psalm-list').innerHTML = numbers.map((number,i) => {
+        const done = !!saved[i];
+        const url = 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent('Psalm '+number) + '&version=ESV';
+        return '<article class="psalm '+(done?'done':'')+'"><div class="number">'+(done?'✓':number)+'</div><div class="psalm-info"><small>Psalm '+(i+1)+' of 5</small><strong>Psalm '+number+'</strong><br><a class="open-link" href="'+url+'" target="_blank" rel="noopener">Read in ESV ↗</a></div><input class="check" type="checkbox" aria-label="Mark Psalm '+number+' complete" data-index="'+i+'" '+(done?'checked':'')+'></article>';
+      }).join('');
+      $('progress-count').textContent = saved.filter(Boolean).length+' of 5';
+      $('progress-fill').style.width = (saved.filter(Boolean).length/5*100)+'%';
+      $('progress-label').textContent = saved.every(Boolean) ? 'Daily reading complete' : 'Your progress';
+      document.querySelectorAll('.check').forEach(box => box.addEventListener('change',e => {
+        const progress = JSON.parse(localStorage.getItem(storageKey(selectedDate)) || '[false,false,false,false,false]');
+        progress[Number(e.target.dataset.index)] = e.target.checked;
+        localStorage.setItem(storageKey(selectedDate),JSON.stringify(progress));
+        render();
+      }));
+    }
+    $('previous').addEventListener('click',()=>{selectedDate.setDate(selectedDate.getDate()-1);render()});
+    $('next').addEventListener('click',()=>{selectedDate.setDate(selectedDate.getDate()+1);render()});
+    $('today').addEventListener('click',()=>{selectedDate=new Date(today);render()});
+    if('serviceWorker' in navigator && location.protocol!=='file:') window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+    render();
+  </script>
+</body>
+</html>
